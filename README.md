@@ -4,7 +4,7 @@ Roadmap
 
 API key is functioning.                                               ✅
 
-AI is able to understand and make decisions based off of the context. ✅
+AI is able to understand and make decisions based off of the context. ✅ and ❌, certain decices fail to recognise, trying to troubleshoot and solve problem.
 
 AI can press buttons onscreen to automate tasks and assignments.      ❌
 
