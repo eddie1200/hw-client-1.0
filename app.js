@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
             password: document.getElementById('lnut-pass').value
         };
         const proxy = document.getElementById('lnut-proxy').value;
-        const url = (proxy ? proxy + 'https://' : '') + 'https://api.languagenut.com/loginController/attemptLogin';
+        const base = 'https://api.languagenut.com/'; const url = (proxy ? proxy.trim() : '') + base + '/loginController/attemptLogin';
         try {
             const response = await fetch(url, {
                 method: 'POST',
