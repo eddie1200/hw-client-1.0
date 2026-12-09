@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
             password: document.getElementById('lnut-pass').value
         };
         const proxy = document.getElementById('lnut-proxy').value;
-        const url = (proxy ? proxy + 'https://' : '') + 'api.languagenut.com/loginController/attemptLogin';
+        const url = (proxy ? proxy + 'https://' : '') + 'https://api.languagenut.com/loginController/attemptLogin';
         try {
             const response = await fetch(url, {
                 method: 'POST',
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function fetchTasks() {
         const token = localStorage.getItem('token');
-        const url = (proxy ? proxy + 'https://' : '') + 'api.languagenut.com/assignmentController/getViewableAll';
+        const url = (proxy ? proxy + 'https://' : '') + 'https://api.languagenut.com/assignmentController/getViewableAll';
         try {
             const response = await fetch(url, {
                 headers: { 'Authorization': `Bearer ${token}` }
