@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scorekeeper & AI Bookmarklet</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #07090f;
+            margin: 0;
+            padding: 0;
+            font-size: 16px;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top left, #3b82f6 5%, transparent 20%), radial-gradient(circle at top right, #8b5cf6 5%, transparent 20%), radial-gradient(circle at bottom left, #06b6d4 5%, transparent 20%);
+            filter: blur(80px);
+            z-index: -1;
+        }
+        .card {
+            background-color: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+        .tab {
+            display: none;
+        }
+        .tab.active {
+            display: block;
+        }
+        button {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 8px 16px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.1s ease-in-out;
+        }
+        button:hover, button:active {
+            transform: scale(0.98);
+        }
+        .score-controls select, .score-controls input {
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            padding: 8px;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        #delay-slider {
+            width: 100%;
+        }
+        #delay-val {
+            margin-top: 4px;
+            font-size: 12px;
+        }
+        #task-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        #lnut-log {
+            margin-top: 16px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="tab active" id="tab-lnut">
+        <h2>User Input</h2>
+        <input type="text" id="lnut-user" placeholder="Username">
+        <input type="password" id="lnut-pass" placeholder="Password">
+        <input type="text" id="lnut-proxy" placeholder="Proxy (optional)">
+        <button id="btn-login">Log In</button>
+        <div class="score-controls">
+            <select id="score-mode">
+                <option value="100% Max">100% Max</option>
+                <option value="Fixed %">Fixed %</option>
+                <option value="Random Range">Random Range</option>
+            </select>
+            <input type="number" id="score-min" value="82" placeholder="Min Score">
+            <input type="number" id="score-max" value="96" placeholder="Max Score">
+            <input type="range" id="delay-slider" min="1" max="10" value="5">
+            <span id="delay-val">5s</span>
+        </div>
+        <button id="btn-select-all">Select All</button>
+        <button id="btn-complete">Complete</button>
+        <ul id="task-list"></ul>
+        <div id="lnut-log"></div>
+    </div>
+    <div class="tab" id="tab-ai">
+        <h2>AI Bookmarklet</h2>
+        <input type="password" id="gemini-key" placeholder="API Key">
+        <input type="text" id="gemini-proxy" value="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent" placeholder="Proxy (default)">
+        <a href="#" id="bm-link">Drag to Bookmarks</a>
+        <button id="btn-copy-bm">Copy Bookmarklet Code</button>
+    </div>
+    <button id="btn-tab-lnut">Log-in Tab</button>
+    <button id="btn-tab-ai">AI Tab</button>
+    <script src="app.js"></script>
+</body>
+</html>
